@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TaskOps — Gerenciador de Tarefas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="style.css"> </head>
+<body>
+
+<header>
+  <div class="logo">Task<span>Ops</span></div>
+  <div class="header-meta">CRUD · REST · Pronto para integração</div>
+</header>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Total</div>
+      <div class="stat-value" id="stat-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Em andamento</div>
+      <div class="stat-value" id="stat-progress" style="color:var(--accent2)">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Concluídas</div>
+      <div class="stat-value" id="stat-done">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Alta prioridade</div>
+      <div class="stat-value" id="stat-high" style="color:var(--danger)">0</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Buscar tarefas..." autocomplete="off" oninput="renderTable()" />
+    <select id="filter-status" onchange="renderTable()">
+      <option value="">Todos os status</option>
+      <option value="todo">A fazer</option>
+      <option value="progress">Em andamento</option>
+      <option value="done">Concluído</option>
+    </select>
+    <select id="filter-priority" onchange="renderTable()">
+      <option value="">Todas as prioridades</option>
+      <option value="low">Baixa</option>
+      <option value="medium">Média</option>
+      <option value="high">Alta</option>
+    </select>
+    <button class="btn btn-ghost" onclick="fetchTasks()">↺ Atualizar</button>
+    <button class="btn btn-primary" onclick="openModal()">+ Nova Tarefa</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tarefa</th>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Status</th>
+          <th>Prioridade</th>
+          <th>Criado em</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="task-body">
+        <tr>
+          <td colspan="7">
+            <div class="empty">
+              <div class="loader"></div>
+              <p style="margin-top:12px">Carregando tarefas...</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <h2 id="modal-title">Nova <span>Tarefa</span></h2>
+
+    <div class="form-group">
+      <label>Título *</label>
+      <input type="text" id="f-titulo" placeholder="Ex: Implementar autenticação" autocomplete="off" />
+    </div>
+
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea id="f-descricao" placeholder="Detalhes da tarefa..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Status</label>
+        <select id="f-status">
+          <option value="todo">A fazer</option>
+          <option value="progress">Em andamento</option>
+          <option value="done">Concluído</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Prioridade</label>
+        <select id="f-prioridade">
+          <option value="low">Baixa</option>
+          <option value="medium">Média</option>
+          <option value="high">Alta</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome do Responsável</label>
+        <input type="text" id="f-responsavel-nome" placeholder="Ex: Ana Lima" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label>E-mail do Responsável</label>
+        <input type="email" id="f-responsavel-email" placeholder="ana@empresa.com" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save" onclick="salvarTarefa()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
